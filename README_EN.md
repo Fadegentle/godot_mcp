@@ -38,6 +38,10 @@ The Godot MCP plugin now supports **Multi-Agent Mode**, which splits the 22 tool
 
 In Multi-Agent mode, configure your IDE to connect to specific agents:
 
+#### One-Click Configuration for All Agents
+
+Here's the complete configuration example including all 5 agents:
+
 ```json
 // Claude Desktop Config Example
 {
@@ -47,15 +51,32 @@ In Multi-Agent mode, configure your IDE to connect to specific agents:
     },
     "godot-visual": {
       "url": "http://127.0.0.1:3002/mcp"
+    },
+    "godot-2d": {
+      "url": "http://127.0.0.1:3003/mcp"
+    },
+    "godot-gameplay": {
+      "url": "http://127.0.0.1:3004/mcp"
+    },
+    "godot-ui": {
+      "url": "http://127.0.0.1:3005/mcp"
     }
   }
 }
 ```
 
+#### Configuration Notes
+
+1. **One-Click Copy**: Copy the complete configuration above to your IDE settings
+2. **Selective Configuration**: You can also configure only the agents you need
+3. **Port Notes**: If you modify the base port, agent ports will adjust accordingly (+1, +2, etc.)
+4. **Verify Connection**: After configuration, test the connection in your IDE to ensure agents are running properly
+
 ### Managing Agents
 
 - **Agents Tab**: View and control individual agents
 - **Start All / Stop All**: Control all agents at once
+- **One-Click Configuration Button**: Click to automatically generate IDE configuration code for easy copying to IDE settings
 - **Checkboxes**: Enable/disable agents for auto-start
 
 ## Benefits
