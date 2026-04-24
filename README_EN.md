@@ -5,7 +5,7 @@
 ## Authors
 
 - **Original Author**: [DaxianLee](https://github.com/DaxianLee/godot-mcp)
-- **Contributor**: [Fadegentle](https://github.com/Fadegentle/godot-mcp)
+- **Contributor**: [Fadegentle](https://github.com/Fadegentle/godot_mcp)
 
 ## Overview
 

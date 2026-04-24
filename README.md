@@ -5,7 +5,7 @@
 ## 作者信息
 
 - **原作者**: [DaxianLee](https://github.com/DaxianLee/godot-mcp)
-- **贡献者**: [Fadegentle](https://github.com/Fadegentle/godot-mcp)
+- **贡献者**: [Fadegentle](https://github.com/Fadegentle/godot_mcp)
 
 ## 概述
 
