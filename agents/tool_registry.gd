@@ -10,7 +10,7 @@ const TOOLS_BY_CATEGORY = {
 	"node": ["query", "lifecycle", "transform", "property", "hierarchy", "signal", "group", "process", "metadata", "call"],
 	"script": ["management", "edit", "attach", "reload"],
 	"resource": ["management", "import", "export"],
-	"filesystem": ["list", "read", "write", "delete", "exists"],
+	"filesystem": ["directory", "file", "json", "search"],
 	"project": ["settings", "export", "version", "structure"],
 	"editor": ["inspector", "viewport", "dock", "menu", "shortcut", "theme", "layout"],
 	"debug": ["breakpoint", "log", "profiler", "remote"],

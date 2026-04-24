@@ -146,6 +146,10 @@ const TRANSLATIONS: Dictionary = {
 	"tool_debug_class_db_desc": "Godotクラスデータベースを検索",
 
 	# ファイルシステムツール
+	"tool_filesystem_directory": "ディレクトリ",
+	"tool_filesystem_file": "ファイル",
+	"tool_filesystem_json": "JSON",
+	"tool_filesystem_search": "検索",
 	"tool_filesystem_directory_desc": "ディレクトリの作成・削除・一覧",
 	"tool_filesystem_file_desc": "ファイルの読み取り・書き込み・管理",
 	"tool_filesystem_json_desc": "JSONファイルの読み書き",

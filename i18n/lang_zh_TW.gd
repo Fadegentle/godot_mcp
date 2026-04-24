@@ -146,6 +146,10 @@ const TRANSLATIONS: Dictionary = {
 	"tool_debug_class_db_desc": "查詢Godot類別資料庫",
 
 	# 檔案系統工具
+	"tool_filesystem_directory": "目錄",
+	"tool_filesystem_file": "檔案",
+	"tool_filesystem_json": "JSON",
+	"tool_filesystem_search": "搜尋",
 	"tool_filesystem_directory_desc": "建立、刪除和列出目錄",
 	"tool_filesystem_file_desc": "讀取、寫入和管理檔案",
 	"tool_filesystem_json_desc": "讀寫JSON檔案",

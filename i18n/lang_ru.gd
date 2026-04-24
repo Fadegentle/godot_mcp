@@ -146,6 +146,10 @@ const TRANSLATIONS: Dictionary = {
 	"tool_debug_class_db_desc": "Запрос базы данных классов Godot",
 
 	# Инструменты файловой системы
+	"tool_filesystem_directory": "Каталог",
+	"tool_filesystem_file": "Файл",
+	"tool_filesystem_json": "JSON",
+	"tool_filesystem_search": "Поиск",
 	"tool_filesystem_directory_desc": "Создание, удаление и список каталогов",
 	"tool_filesystem_file_desc": "Чтение, запись и управление файлами",
 	"tool_filesystem_json_desc": "Чтение и запись JSON-файлов",

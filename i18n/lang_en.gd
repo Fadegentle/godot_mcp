@@ -144,11 +144,10 @@ const TRANSLATIONS: Dictionary = {
 	"tool_resource_export": "Resource Export",
 
 	# Filesystem tools
-	"tool_filesystem_list": "List Directory",
-	"tool_filesystem_read": "Read File",
-	"tool_filesystem_write": "Write File",
-	"tool_filesystem_delete": "Delete File",
-	"tool_filesystem_exists": "File Exists",
+	"tool_filesystem_directory": "Directory",
+	"tool_filesystem_file": "File",
+	"tool_filesystem_json": "JSON",
+	"tool_filesystem_search": "Search",
 
 	# Project tools
 	"tool_project_settings": "Project Settings",

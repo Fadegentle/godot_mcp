@@ -159,3 +159,9 @@ func cleanup() -> void:
 	for agent_id in _agents:
 		_agents[agent_id].queue_free()
 	_agents.clear()
+
+
+func set_disabled_tools(disabled: Array) -> void:
+	"""Set disabled tools for all agents"""
+	for agent_id in _agents:
+		_agents[agent_id].set_disabled_tools(disabled)

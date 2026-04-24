@@ -144,11 +144,10 @@ const TRANSLATIONS: Dictionary = {
 	"tool_resource_export": "资源导出",
 
 	# Filesystem tools
-	"tool_filesystem_list": "列出目录",
-	"tool_filesystem_read": "读取文件",
-	"tool_filesystem_write": "写入文件",
-	"tool_filesystem_delete": "删除文件",
-	"tool_filesystem_exists": "文件存在",
+	"tool_filesystem_directory": "目录",
+	"tool_filesystem_file": "文件",
+	"tool_filesystem_json": "JSON",
+	"tool_filesystem_search": "搜索",
 
 	# Project tools
 	"tool_project_settings": "项目设置",

@@ -24,7 +24,7 @@ var settings := {
 	"host": "127.0.0.1",
 	"auto_start": true,
 	"debug_mode": true,
-	"disabled_tools": [],
+	"disabled_tools": ["filesystem_directory", "filesystem_file", "filesystem_json", "filesystem_search"],
 	"language": "", # Empty means auto-detect
 	"collapsed_categories": [], # Categories that are collapsed
 	"server_mode": ServerMode.MULTI_AGENT, # Default to multi-agent mode
@@ -132,6 +132,7 @@ func _setup_multi_agent_mode() -> void:
 
 	agent_manager.initialize(settings.host, settings.debug_mode, settings.auto_start)
 	agent_manager.create_agents()
+	agent_manager.set_disabled_tools(settings.disabled_tools)
 
 	agent_manager.agent_started.connect(_on_agent_started)
 	agent_manager.agent_stopped.connect(_on_agent_stopped)
@@ -868,9 +869,12 @@ func _create_category_section(category: String, tools: Array) -> VBoxContainer:
 		tool_container.add_theme_constant_override("separation", int(_scaled(2)))
 		tools_vbox.add_child(tool_container)
 
+		var is_disabled = full_name in settings.disabled_tools
+		if category == "filesystem":
+			print("[Godot MCP] Tool: ", full_name, " disabled: ", is_disabled, " disabled_tools: ", settings.disabled_tools)
 		var tool_check = CheckBox.new()
 		tool_check.text = display_name
-		tool_check.button_pressed = not (full_name in settings.disabled_tools)
+		tool_check.button_pressed = not is_disabled
 		tool_check.toggled.connect(func(pressed): _on_tool_toggled(full_name, pressed))
 		tool_container.add_child(tool_check)
 
@@ -1028,8 +1032,22 @@ func _create_agent_section(agent_id: String, config: Dictionary) -> VBoxContaine
 			var tool_check = CheckBox.new()
 			# 使用i18n获取工具名称翻译
 			tool_check.text = _tr("tool_" + category + "_" + tool )
-			tool_check.button_pressed = true
+			# 根据 disabled_tools 设置勾选状态
+			var full_name = "%s_%s" % [category, tool ]
+			var is_disabled = full_name in settings.disabled_tools
+			tool_check.button_pressed = not is_disabled
 			tool_check.add_theme_font_size_override("font_size", int(_scaled(10)))
+			# 连接信号，支持点击同步
+			tool_check.toggled.connect(func(pressed):
+				if pressed:
+					settings.disabled_tools.erase(full_name)
+				else:
+					if not full_name in settings.disabled_tools:
+						settings.disabled_tools.append(full_name)
+				if agent_manager:
+					agent_manager.set_disabled_tools(settings.disabled_tools)
+				_save_settings()
+			)
 			tools_grid.add_child(tool_check)
 
 	return section
@@ -1646,6 +1664,9 @@ func _on_tool_toggled(tool_name: String, enabled: bool) -> void:
 	if mcp_server:
 		mcp_server.set_disabled_tools(settings.disabled_tools)
 
+	if agent_manager:
+		agent_manager.set_disabled_tools(settings.disabled_tools)
+
 	var category = tool_name.split("_")[0] if "_" in tool_name else tool_name
 	_update_category_count(category)
 	_update_tool_count()
@@ -1668,6 +1689,9 @@ func _on_category_toggled(category: String, enabled: bool) -> void:
 
 	if mcp_server:
 		mcp_server.set_disabled_tools(settings.disabled_tools)
+
+	if agent_manager:
+		agent_manager.set_disabled_tools(settings.disabled_tools)
 
 	_update_category_count(category)
 	_update_tool_count()
@@ -1738,6 +1762,9 @@ func _on_select_all_tools() -> void:
 	if mcp_server:
 		mcp_server.set_disabled_tools(settings.disabled_tools)
 
+	if agent_manager:
+		agent_manager.set_disabled_tools(settings.disabled_tools)
+
 	_update_tool_count()
 	_save_settings()
 
@@ -1755,6 +1782,9 @@ func _on_deselect_all_tools() -> void:
 	if mcp_server:
 		mcp_server.set_disabled_tools(settings.disabled_tools)
 
+	if agent_manager:
+		agent_manager.set_disabled_tools(settings.disabled_tools)
+
 	_update_tool_count()
 	_save_settings()
 
@@ -1768,8 +1798,24 @@ func _load_settings() -> void:
 			if json.parse(file.get_as_text()) == OK:
 				var data = json.get_data()
 				if data is Dictionary:
-					settings.merge(data, true)
+					# Get default disabled tools before merging
+					var default_disabled = ["filesystem_directory", "filesystem_file", "filesystem_json", "filesystem_search"]
+					# Handle disabled_tools separately to ensure proper override
+					if data.has("disabled_tools"):
+						# Use saved disabled_tools (even if empty, it means user cleared all)
+						settings.disabled_tools = data["disabled_tools"].duplicate()
+						print("[Godot MCP] Loaded disabled_tools from settings: ", settings.disabled_tools)
+					else:
+						# No saved disabled_tools, use default
+						settings.disabled_tools = default_disabled
+						print("[Godot MCP] Using default disabled_tools: ", settings.disabled_tools)
+					# Merge other settings (excluding disabled_tools to avoid overwriting)
+					var data_copy = data.duplicate()
+					data_copy.erase("disabled_tools")
+					settings.merge(data_copy, true)
 			file.close()
+	else:
+		print("[Godot MCP] No settings file found, using default disabled_tools: ", settings.disabled_tools)
 
 
 func _save_settings() -> void:
