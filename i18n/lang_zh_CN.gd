@@ -312,8 +312,62 @@ const TRANSLATIONS: Dictionary = {
 	"tool_animation_blend_tree_desc": "设置混合树节点",
 
 	# 材质工具
-	"tool_material_material_desc": "创建和修改材质",
-	"tool_material_mesh_desc": "管理网格资源",
+	"tool_material_material_desc": """材质操作：创建和管理材质。
+
+操作：
+- create: 创建新材质
+- get_info: 获取材质信息
+- set_property: 设置材质属性
+- get_property: 获取材质属性
+- list_properties: 列出所有材质属性
+- assign_to_node: 将材质分配给节点
+- duplicate: 复制材质
+- save: 保存材质到文件
+
+材质类型：
+- StandardMaterial3D: 3D PBR材质
+- ORMMaterial3D: ORM工作流材质
+- ShaderMaterial: 自定义着色器材质
+- CanvasItemMaterial: 2D材质
+
+常用属性 (StandardMaterial3D)：
+- albedo_color: 基础颜色
+- metallic: 金属度 (0-1)
+- roughness: 粗糙度 (0-1)
+- emission: 自发光颜色
+- normal_scale: 法线贴图强度
+
+示例：
+- 创建材质: {"action": "create", "type": "StandardMaterial3D", "name": "MyMaterial"}
+- 获取信息: {"action": "get_info", "path": "res://materials/metal.tres"}
+- 设置属性: {"action": "set_property", "path": "res://materials/metal.tres", "property": "metallic", "value": 0.9}
+- 分配给节点: {"action": "assign_to_node", "material_path": "res://materials/metal.tres", "node_path": "/root/Mesh", "surface": 0}""",
+	"tool_material_mesh_desc": """网格操作：查询和操作网格。
+
+操作：
+- get_info: 获取网格信息
+- list_surfaces: 列出网格中的所有表面
+- get_surface_material: 获取分配给表面的材质
+- set_surface_material: 设置表面材质覆盖
+- create_primitive: 创建基本体网格
+- get_aabb: 获取网格包围盒
+
+基本体类型：
+- box: 立方体
+- sphere: 球体
+- cylinder: 圆柱体
+- capsule: 胶囊体
+- plane: 平面
+- prism: 棱柱
+- torus: 圆环
+- quad: 四边形
+
+示例：
+- 获取网格信息: {"action": "get_info", "path": "/root/MeshInstance3D"}
+- 列出表面: {"action": "list_surfaces", "path": "/root/MeshInstance3D"}
+- 设置表面材质: {"action": "set_surface_material", "path": "/root/MeshInstance3D", "surface": 0, "material_path": "res://materials/metal.tres"}
+- 创建基本体: {"action": "create_primitive", "type": "sphere", "radius": 0.5, "height": 1.0}
+- 获取包围盒: {"action": "get_aabb", "path": "/root/MeshInstance3D"}""",
 
 	# 着色器工具
 	"tool_shader_shader_desc": "创建和编辑着色器",

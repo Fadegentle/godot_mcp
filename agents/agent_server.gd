@@ -6,6 +6,7 @@ class_name MCPAgentServer
 ## Runs a subset of tools on a dedicated port
 
 const AgentConfig = preload("res://addons/godot_mcp/agents/agent_config.gd")
+const MCPLocalization = preload("res://addons/godot_mcp/i18n/localization.gd")
 
 # Tool imports - Core
 const SceneTools = preload("res://addons/godot_mcp/tools/scene_tools.gd")
@@ -392,12 +393,20 @@ func _handle_initialize(params: Dictionary, id) -> Dictionary:
 
 func _handle_tools_list(_params: Dictionary, id) -> Dictionary:
 	var tools_list: Array[Dictionary] = []
+	var i18n = MCPLocalization.get_instance()
 
 	for tool_def in _tool_definitions:
 		if not (tool_def["name"] in _disabled_tools):
+			# Get localized description if available
+			var tool_name = tool_def["name"]
+			var desc_key = "tool_%s_desc" % tool_name
+			var localized_desc = i18n.get_text(desc_key)
+			# If no localization found, use original description
+			var description = localized_desc if localized_desc != desc_key else tool_def.get("description", "")
+			
 			tools_list.append({
-				"name": tool_def["name"],
-				"description": tool_def.get("description", ""),
+				"name": tool_name,
+				"description": description,
 				"inputSchema": tool_def.get("inputSchema", {"type": "object", "properties": {}})
 			})
 

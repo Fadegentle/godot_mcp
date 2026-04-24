@@ -5,6 +5,9 @@ class_name MCPServer
 ## MCP Server for Godot Engine
 ## Implements HTTP server with JSON-RPC 2.0 protocol for MCP communication
 
+# Localization
+const MCPLocalization = preload("res://addons/godot_mcp/i18n/localization.gd")
+
 # Tool imports - Core
 const SceneTools = preload("res://addons/godot_mcp/tools/scene_tools.gd")
 const NodeTools = preload("res://addons/godot_mcp/tools/node_tools.gd")
@@ -48,12 +51,12 @@ var _host: String = "127.0.0.1"
 var _running: bool = false
 var _debug_mode: bool = false
 var _clients: Array[StreamPeerTCP] = []
-var _pending_data: Dictionary = {}  # client -> accumulated data
+var _pending_data: Dictionary = {} # client -> accumulated data
 
 # Tool instances
 var _tools: Dictionary = {}
 var _tool_definitions: Array[Dictionary] = []
-var _disabled_tools: Array = []  # List of disabled tool names
+var _disabled_tools: Array = [] # List of disabled tool names
 
 # MCP Protocol info
 const MCP_VERSION = "2024-11-05"
@@ -287,12 +290,12 @@ func _process_http_request(client: StreamPeerTCP) -> void:
 		var decoded_body = _decode_chunked_body(body)
 		if decoded_body == null:
 			print("[MCP] Waiting for chunked body...")
-			return  # Wait for more data
+			return # Wait for more data
 		body = decoded_body
 		content_length = body.to_utf8_buffer().size()
 	elif body_byte_size < content_length:
 		print("[MCP] Waiting for body... need %d bytes, have %d bytes" % [content_length, body_byte_size])
-		return  # Wait for more data
+		return # Wait for more data
 
 	# Extract the complete request body (by bytes, then convert back to string)
 	var request_body: String
@@ -346,7 +349,7 @@ func _decode_chunked_body(data: String):
 		# Find chunk size line end
 		var line_end = data.find("\r\n", pos)
 		if line_end == -1:
-			return null  # Need more data
+			return null # Need more data
 
 		# Parse chunk size (hex)
 		var size_str = data.substr(pos, line_end - pos).strip_edges()
@@ -366,13 +369,13 @@ func _decode_chunked_body(data: String):
 		var chunk_end = chunk_start + chunk_size
 
 		if chunk_end + 2 > data.length():
-			return null  # Need more data
+			return null # Need more data
 
 		# Extract chunk data
 		result += data.substr(chunk_start, chunk_size)
-		pos = chunk_end + 2  # Skip chunk data and trailing CRLF
+		pos = chunk_end + 2 # Skip chunk data and trailing CRLF
 
-	return null  # Need more data
+	return null # Need more data
 
 
 func _close_client(client: StreamPeerTCP) -> void:
@@ -473,13 +476,23 @@ func _handle_initialize(params: Dictionary, id) -> Dictionary:
 
 func _handle_tools_list(_params: Dictionary, id) -> Dictionary:
 	var tools_list: Array[Dictionary] = []
+	var i18n = MCPLocalization.get_instance()
+	print("[MCP Server] Current language: %s" % i18n.get_language())
 
 	for tool_def in _tool_definitions:
 		# Only include enabled tools
 		if is_tool_enabled(tool_def["name"]):
+			# Get localized description if available
+			var tool_name = tool_def["name"]
+			var desc_key = "tool_%s_desc" % tool_name
+			var localized_desc = i18n.get_text(desc_key)
+			print("[MCP Server] Tool: %s, Key: %s, Localized: %s" % [tool_name, desc_key, localized_desc.substr(0, 50) if localized_desc.length() > 50 else localized_desc])
+			# If no localization found, use original description
+			var description = localized_desc if localized_desc != desc_key else tool_def.get("description", "")
+			
 			tools_list.append({
-				"name": tool_def["name"],
-				"description": tool_def.get("description", ""),
+				"name": tool_name,
+				"description": description,
 				"inputSchema": tool_def.get("inputSchema", {
 					"type": "object",
 					"properties": {}
@@ -537,7 +550,7 @@ func _create_tool_response(result: Dictionary, id) -> Dictionary:
 		print("[MCP] Tool response text length: %d" % result_text.length())
 
 	return _create_json_rpc_response({
-		"content": [{
+		"content": [ {
 			"type": "text",
 			"text": result_text
 		}],

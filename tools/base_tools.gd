@@ -4,9 +4,21 @@ class_name MCPBaseTool
 
 ## Base class for all MCP tool executors
 
+# Localization
+const MCPLocalization = preload("res://addons/godot_mcp/i18n/localization.gd")
+
 func get_tools() -> Array[Dictionary]:
 	## Override to return tool definitions
 	return []
+
+
+func _get_localized_description(tool_full_name: String, default_description: String) -> String:
+	"""Get localized tool description if available"""
+	var i18n = MCPLocalization.get_instance()
+	var desc_key = "tool_%s_desc" % tool_full_name
+	var localized = i18n.get_text(desc_key)
+	# Return localized if found, otherwise return default
+	return localized if localized != desc_key else default_description
 
 
 func execute(tool_name: String, args: Dictionary) -> Dictionary:

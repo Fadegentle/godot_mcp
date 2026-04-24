@@ -9,7 +9,7 @@ class_name MCPLocalization
 static var _instance: MCPLocalization = null
 
 # Current language code
-var _current_language: String = "en"
+var _current_language: String = "zh_CN"
 
 # Loaded translations
 var _translations: Dictionary = {}
@@ -61,10 +61,14 @@ func _init_translations() -> void:
 
 	# Auto-detect language from system
 	_current_language = _detect_system_language()
+	print("[MCP Localization] System locale: %s, Detected language: %s" % [OS.get_locale(), _current_language])
 
 
 func _detect_system_language() -> String:
 	var locale = OS.get_locale()
+
+	# Normalize locale format (replace hyphens with underscores)
+	locale = locale.replace("-", "_")
 
 	# Check for exact match first
 	if locale in AVAILABLE_LANGUAGES:
