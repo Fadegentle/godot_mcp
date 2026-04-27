@@ -9,17 +9,14 @@
 
 ## Overview
 
-The Godot MCP plugin now supports **Multi-Agent Mode**, which splits the 22 tools across 5 specialized agents running on separate ports. This solves the "too many tools" problem for AI assistants.
+The Godot MCP plugin now supports **Multi-Agent Mode**, which splits the 22 tools across 2 specialized agents running on separate ports. This solves the "too many tools" problem for AI assistants.
 
 ## Agent Structure
 
 | Agent        | Port | Tool Categories | Actual Tools | Description                                                       |
 | ------------ | ---- | --------------- | ------------ | ----------------------------------------------------------------- |
 | **Core**     | 3001 | 8 categories    | 41 tools     | Scene, Node, Script, Resource, FileSystem, Project, Editor, Debug |
-| **Visual**   | 3002 | 4 categories    | 11 tools     | Material, Shader, Lighting, Particle                              |
-| **2D**       | 3003 | 2 categories    | 5 tools      | Tilemap, Geometry                                                 |
-| **Gameplay** | 3004 | 4 categories    | 14 tools     | Physics, Navigation, Audio, Animation                             |
-| **UI**       | 3005 | 3 categories    | 3 tools      | UI, Signal, Group                                                 |
+| **Player**   | 3002 | 13 categories   | 33 tools     | Material, Shader, Lighting, Particle, Tilemap, Geometry, Physics, Navigation, Audio, Animation, UI, Signal, Group |
 
 **Total: 74 tools**
 
@@ -31,7 +28,7 @@ The Godot MCP plugin now supports **Multi-Agent Mode**, which splits the 22 tool
 2. Go to **Godot MCP** panel → **Server** tab
 3. Change **Server Mode** dropdown:
    - **Single Server**: Original mode (port 3000, all tools)
-   - **Multi-Agent**: New mode (5 agents on ports 3001-3005)
+   - **Multi-Agent**: New mode (2 agents on ports 3001-3002)
 4. Restart Godot to apply changes
 
 ### Connecting to Agents
@@ -40,7 +37,7 @@ In Multi-Agent mode, configure your IDE to connect to specific agents:
 
 #### One-Click Configuration for All Agents
 
-Here's the complete configuration example including all 5 agents:
+Here's the complete configuration example including all 2 agents:
 
 ```json
 // Claude Desktop Config Example
@@ -49,17 +46,8 @@ Here's the complete configuration example including all 5 agents:
     "godot-core": {
       "url": "http://127.0.0.1:3001/mcp"
     },
-    "godot-visual": {
+    "godot-player": {
       "url": "http://127.0.0.1:3002/mcp"
-    },
-    "godot-2d": {
-      "url": "http://127.0.0.1:3003/mcp"
-    },
-    "godot-gameplay": {
-      "url": "http://127.0.0.1:3004/mcp"
-    },
-    "godot-ui": {
-      "url": "http://127.0.0.1:3005/mcp"
     }
   }
 }
@@ -81,7 +69,7 @@ Here's the complete configuration example including all 5 agents:
 
 ## Benefits
 
-1. **Less Tool Overload**: Each agent contains 3-41 tools, with all 74 tools distributed across 5 agents
+1. **Less Tool Overload**: Core agent contains 41 tools, Player agent contains 33 tools, with all 74 tools distributed across 2 agents
 2. **Better Organization**: Tools grouped by function
 3. **Parallel Processing**: Multiple agents can handle requests simultaneously
 4. **Selective Loading**: Only enable agents you need

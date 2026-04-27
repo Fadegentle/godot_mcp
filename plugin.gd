@@ -28,13 +28,10 @@ var settings := {
 	"language": "", # Empty means auto-detect
 	"collapsed_categories": [], # Categories that are collapsed
 	"server_mode": ServerMode.MULTI_AGENT, # Default to multi-agent mode
-	"enabled_agents": ["core", "visual", "2d", "gameplay", "ui"], # All agents enabled by default
+	"enabled_agents": ["core", "player"], # All agents enabled by default
 	"agent_ports": {
 		"core": 3001,
-		"visual": 3002,
-		"2d": 3003,
-		"gameplay": 3004,
-		"ui": 3005
+		"player": 3002
 	}
 }
 
@@ -1812,6 +1809,27 @@ func _load_settings() -> void:
 					# Merge other settings (excluding disabled_tools to avoid overwriting)
 					var data_copy = data.duplicate()
 					data_copy.erase("disabled_tools")
+					
+					# Filter out invalid agents from enabled_agents
+					if data_copy.has("enabled_agents"):
+						var valid_agents = ["core", "player"]
+						var filtered_agents = []
+						for agent in data_copy["enabled_agents"]:
+							if agent in valid_agents:
+								filtered_agents.append(agent)
+						if filtered_agents.size() == 0:
+							filtered_agents = ["core", "player"]
+						data_copy["enabled_agents"] = filtered_agents
+					
+					# Filter out invalid agents from agent_ports
+					if data_copy.has("agent_ports"):
+						var valid_agents = ["core", "player"]
+						var filtered_ports = {}
+						for agent in data_copy["agent_ports"]:
+							if agent in valid_agents:
+								filtered_ports[agent] = data_copy["agent_ports"][agent]
+						data_copy["agent_ports"] = filtered_ports
+					
 					settings.merge(data_copy, true)
 			file.close()
 	else:
